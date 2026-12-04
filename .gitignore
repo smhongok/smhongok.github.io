@@ -11,3 +11,6 @@ files/arts/digital_assemblage/photo2.jpg
 files/arts/digital_assemblage/photo4.jpg
 
 files/arts/IPA/KakaoTalk_*.jpg
+
+# Local LaTeX build files
+tmp/pdfs/
