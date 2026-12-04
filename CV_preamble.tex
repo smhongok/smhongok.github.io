@@ -1,39 +1,37 @@
-\documentclass[a4paper,11pt]{article}
-\usepackage[bottom=0.8in,top=0.8in, left=0.8in,right=0.8in]{geometry}
-\pagestyle{empty}
-
+﻿\documentclass[a4paper,10pt]{article}
+\usepackage[margin=0.72in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{newtxmath,newtxtext}
-\usepackage{fontawesome5}
-\usepackage{orcidlink}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
 \usepackage{parskip}
-\usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{hyperref}
-\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{xcolor}
 
-\definecolor{linkcolour}{rgb}{0,0.2,0.6}
-\hypersetup{colorlinks,breaklinks,urlcolor={linkcolour!90}, linkcolor={linkcolour!90}}
-
-\linespread{1.0}
-
-\newcommand{\sectitle}[1]{
-    \vspace{2ex}
-    {\Large\textbf{#1}}
-    \vspace{0.5ex}
-    \hrule
-    \vspace{1.5ex}
+\definecolor{linkcolour}{rgb}{0.05,0.18,0.38}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkcolour,
+  linkcolor=linkcolour,
+  pdfauthor={Seongmin Hong},
+  pdftitle={Curriculum Vitae - Seongmin Hong}
 }
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55ex}
+\linespread{1.08}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0.35ex,topsep=0.35ex,parsep=0pt}
+\emergencystretch=2em
 
-\newenvironment{cvcontent}{
-    \begin{list}{}{
-        \leftmargin=1.5em
-        \labelwidth=0pt
-        \labelsep=0pt
-    }\item[]
-}{
-    \end{list}
+\newcommand{\sectitle}[1]{%
+  \vspace{1.45ex}%
+  {\large\mdseries\textsc{#1}}\par
+  \vspace{0.45ex}\hrule height 0.45pt\vspace{0.9ex}%
 }
+\newenvironment{cvcontent}{%
+  \begin{list}{}{\leftmargin=0pt\labelwidth=0pt\labelsep=0pt\itemsep=0.35ex\topsep=0pt\parsep=0pt}\item[]
+}{\end{list}}
 
-\newsavebox{\CBox}
-\def\textBF#1{\sbox\CBox{#1}\resizebox{\wd\CBox}{\ht\CBox}{\textcolor{linkcolour}{{#1}}}}
+\newcommand{\pubentry}[3]{%
+  \noindent\textbf{#1}. #2. \textit{#3}.\par\vspace{0.15ex}%
+}
