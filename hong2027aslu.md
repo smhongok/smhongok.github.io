@@ -8,7 +8,7 @@ permalink: /aslu.html
 
 ## <center>From Decoder Backward to Encoder Forward: Antisymmetric Latent Updates for Diffusion Inverse Solvers</center>
 
-#### <center><strong>Seongmin Hong</strong>, Chanyong Jung, Liyue Shen, Se Young Chun</center>
+#### <center><strong>Seongmin Hong</strong>, <a href="https://sites.google.com/view/jcy132">Chanyong Jung</a>, <a href="https://liyueshen.engin.umich.edu/">Liyue Shen</a>, <a href="https://icl.snu.ac.kr/pi">Se Young Chun</a></center>
 
 ### <center><strong>ICLR 2027</strong></center>
 
@@ -58,10 +58,10 @@ Unlike decoder-backward guidance, ASLU never backpropagates through the decoder.
 
 <table align="center" style="width:100%; text-align:center;">
   <tr>
-    <td><img src="./files/hong2027aslu/image/ground-truth.jpg" alt="Ground truth" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/image/measurement.jpg" alt="Motion-blurred measurement" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/image/decoder-backward.jpg" alt="FlowDPS decoder-backward reconstruction" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/image/aslu.jpg" alt="FlowDPS with ASLU reconstruction" style="width:100%;"></td>
+    <td><img src="./files/hong2027aslu/image/ground-truth.jpg" alt="Ground truth" style="width:100%; height:220px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/image/measurement.jpg" alt="Motion-blurred measurement" style="width:100%; height:220px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/image/decoder-backward.jpg" alt="FlowDPS decoder-backward reconstruction" style="width:100%; height:220px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/image/aslu.jpg" alt="FlowDPS with ASLU reconstruction" style="width:100%; height:220px; object-fit:contain;"></td>
   </tr>
   <tr><td>Ground truth</td><td>Measurement</td><td>FlowDPS</td><td>FlowDPS + ASLU</td></tr>
 </table>
@@ -74,25 +74,25 @@ Unlike decoder-backward guidance, ASLU never backpropagates through the decoder.
 
 ASLU also works inside STeP's high-dimensional scientific video inverse solver. Each row shows a frame, an x–t slice, and optical flow.
 
-<table align="center" style="width:100%; text-align:center;">
+<table align="center" style="width:auto; max-width:720px; margin-left:auto; margin-right:auto; text-align:center;">
   <tr><th></th><th>First frame</th><th>x–t slice</th><th>Optical flow</th></tr>
   <tr>
     <th>Ground truth</th>
-    <td><img src="./files/hong2027aslu/video/gt_frame.jpg" alt="Ground-truth frame" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/video/gt_xt.jpg" alt="Ground-truth x-t slice" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/video/gt_flow.jpg" alt="Ground-truth optical flow" style="width:100%;"></td>
+    <td><img src="./files/hong2027aslu/video/gt_frame.jpg" alt="Ground-truth frame" style="width:150px; height:150px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/video/gt_xt.jpg" alt="Ground-truth x-t slice" style="width:150px; height:150px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/video/gt_flow.jpg" alt="Ground-truth optical flow" style="width:150px; height:150px; object-fit:contain;"></td>
   </tr>
   <tr>
     <th>STeP</th>
-    <td><img src="./files/hong2027aslu/video/step_frame.jpg" alt="STeP frame" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/video/step_xt.jpg" alt="STeP x-t slice" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/video/step_flow.jpg" alt="STeP optical flow" style="width:100%;"></td>
+    <td><img src="./files/hong2027aslu/video/step_frame.jpg" alt="STeP frame" style="width:150px; height:150px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/video/step_xt.jpg" alt="STeP x-t slice" style="width:150px; height:150px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/video/step_flow.jpg" alt="STeP optical flow" style="width:150px; height:150px; object-fit:contain;"></td>
   </tr>
   <tr>
     <th>STeP + ASLU</th>
-    <td><img src="./files/hong2027aslu/video/aslu_frame.jpg" alt="STeP with ASLU frame" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/video/aslu_xt.jpg" alt="STeP with ASLU x-t slice" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/video/aslu_flow.jpg" alt="STeP with ASLU optical flow" style="width:100%;"></td>
+    <td><img src="./files/hong2027aslu/video/aslu_frame.jpg" alt="STeP with ASLU frame" style="width:150px; height:150px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/video/aslu_xt.jpg" alt="STeP with ASLU x-t slice" style="width:150px; height:150px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/video/aslu_flow.jpg" alt="STeP with ASLU optical flow" style="width:150px; height:150px; object-fit:contain;"></td>
   </tr>
 </table>
 
@@ -104,13 +104,13 @@ The example below compares PSLD + ASLU with latent-DIS baselines on configuratio
 
 <table align="center" style="width:100%; text-align:center;">
   <tr>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_GT.jpg" alt="CT ground truth" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_psld.jpg" alt="PSLD reconstruction" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_aslu_psld.jpg" alt="PSLD with ASLU reconstruction" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_resample.jpg" alt="ReSample reconstruction" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_resample_skip20.jpg" alt="ReSample with skip 20" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_resample_skip50.jpg" alt="ReSample with skip 50" style="width:100%;"></td>
-    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_diffstategrad.jpg" alt="DiffStateGrad reconstruction" style="width:100%;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_GT.jpg" alt="CT ground truth" style="width:100%; height:120px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_psld.jpg" alt="PSLD reconstruction" style="width:100%; height:120px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_aslu_psld.jpg" alt="PSLD with ASLU reconstruction" style="width:100%; height:120px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_resample.jpg" alt="ReSample reconstruction" style="width:100%; height:120px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_resample_skip20.jpg" alt="ReSample with skip 20" style="width:100%; height:120px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_resample_skip50.jpg" alt="ReSample with skip 50" style="width:100%; height:120px; object-fit:contain;"></td>
+    <td><img src="./files/hong2027aslu/ct/cfgii_L506_000_diffstategrad.jpg" alt="DiffStateGrad reconstruction" style="width:100%; height:120px; object-fit:contain;"></td>
   </tr>
   <tr><td>GT</td><td>PSLD</td><td>PSLD + ASLU</td><td>ReSample</td><td>Skip 20</td><td>Skip 50</td><td>DiffStateGrad</td></tr>
 </table>
