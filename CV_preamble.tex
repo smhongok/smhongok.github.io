@@ -5,6 +5,7 @@
 \usepackage{microtype}
 \usepackage{parskip}
 \usepackage{enumitem}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{xcolor}
 
@@ -32,6 +33,20 @@
   \begin{list}{}{\leftmargin=0pt\labelwidth=0pt\labelsep=0pt\itemsep=0.35ex\topsep=0pt\parsep=0pt}\item[]
 }{\end{list}}
 
+\newcommand{\pubtitlefit}[1]{\resizebox{0.98\linewidth}{!}{#1}}
+\newcommand{\projectentry}[3]{%
+  \begin{samepage}
+  \noindent #1\hfill{\small #2}\par
+  \vspace{-0.35ex}%
+  \noindent #3\par
+  \vspace{0.25ex}%
+  \end{samepage}
+}
 \newcommand{\pubentry}[3]{%
-  \noindent\textbf{#1}. #2. \textit{#3}.\par\vspace{0.15ex}%
+  \begin{samepage}
+  \noindent\textcolor{linkcolour}{#1}.\par
+  \vspace{-0.35ex}%
+  \noindent #2. \textit{#3}.\par
+  \vspace{0.25ex}%
+  \end{samepage}
 }
