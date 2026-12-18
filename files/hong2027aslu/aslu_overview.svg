@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1560" viewBox="0 0 2400 1560" role="img" aria-labelledby="title desc">
+  <title id="title">From decoder backpropagation to Antisymmetric Latent Update</title>
+  <desc id="desc">A three-panel comparison of decoder-backward guidance, one-sided encoder difference, and ASLU. ASLU encodes positive and negative pixel corrections with ordinary forward passes, then subtracts them to obtain a zero-at-zero, odd-symmetric latent update with second-order curvature bias cancelled.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#35516a"/></marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#d45b55"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M1,1 L11,6 L1,11 z" fill="#13836f"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #183247; }
+      .muted { fill: #5e7180; }
+      .whiteText { fill: #fff; }
+      .lightText { fill: #e1edf2; }
+      .small { font-size: 21px; }
+      .tiny { font-size: 18px; }
+      .boxtext { font-size: 23px; font-weight: 700; text-anchor: middle; }
+      .formula { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 700; }
+      .panel { stroke-width: 2; rx: 24; }
+      .node { fill: #fff; stroke: #9eb0bc; stroke-width: 2; rx: 15; }
+      .arrow { fill: none; stroke: #35516a; stroke-width: 4; marker-end: url(#arrow); }
+      .redpath { fill: none; stroke: #d45b55; stroke-width: 4; stroke-dasharray: 10 8; marker-end: url(#arrowRed); }
+      .greenarrow { fill: none; stroke: #13836f; stroke-width: 4; marker-end: url(#arrowGreen); }
+    </style>
+  </defs>
+
+  <rect width="2400" height="1560" fill="#f4f7fb"/>
+  <text x="1200" y="78" text-anchor="middle" font-size="23" font-weight="700" letter-spacing="4" fill="#39758a">PIXEL-TO-LATENT UPDATES FOR DIFFUSION INVERSE SOLVERS</text>
+  <text x="1200" y="145" text-anchor="middle" font-size="52" font-weight="700">From Decoder Backward to Encoder Forward</text>
+  <text x="1200" y="190" text-anchor="middle" font-size="27" class="muted">Three ways to turn a pixel-space correction Δx into a latent-space update Δz</text>
+
+  <!-- Panel 1: decoder-backward guidance -->
+  <rect class="panel" x="56" y="235" width="735" height="970" fill="#fff4f2" stroke="#efc5c0"/>
+  <circle cx="112" cy="293" r="28" fill="#d45b55"/><text x="112" y="302" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">1</text>
+  <text x="155" y="291" font-size="33" font-weight="700">Decoder-backward</text>
+  <text x="155" y="326" font-size="20" class="muted">Standard differentiable guidance</text>
+
+  <rect class="node" x="88" y="477" width="112" height="78"/><text class="boxtext" x="144" y="523">z</text>
+  <path class="arrow" d="M202 516 H243"/>
+  <rect x="248" y="466" width="164" height="100" rx="16" fill="#fbe0dc" stroke="#d45b55" stroke-width="2"/>
+  <text class="boxtext" x="330" y="507">Decoder</text><text class="small" x="330" y="539" text-anchor="middle">D</text>
+  <path class="arrow" d="M414 516 H450"/>
+  <rect class="node" x="455" y="477" width="104" height="78"/><text class="boxtext" x="507" y="523">x̂</text>
+  <path class="arrow" d="M561 516 H584"/>
+  <rect class="node" x="589" y="466" width="166" height="100"/><text class="boxtext" x="672" y="506">Loss</text><text class="small" x="672" y="539" text-anchor="middle">L(A(x̂), y)</text>
+  <path class="redpath" d="M675 582 V690 H144 V566"/>
+  <text x="410" y="675" text-anchor="middle" font-size="21" font-weight="700" fill="#bf4a45">backpropagate ∇z L through D</text>
+  <rect x="91" y="766" width="664" height="2" fill="#f0d4d1"/>
+  <text x="423" y="825" text-anchor="middle" font-size="24" font-weight="700">VJP: J_D(z)ᵀ Δx</text>
+  <text x="423" y="875" text-anchor="middle" font-size="21" class="muted">Retains the decoder activation graph</text>
+  <rect x="94" y="951" width="658" height="176" rx="18" fill="#fff" stroke="#efc5c0" stroke-width="2"/>
+  <text x="126" y="1002" font-size="22" font-weight="700" fill="#bf4a45">Cost at scale</text>
+  <text x="126" y="1045" font-size="21">High memory and compute</text>
+  <text x="126" y="1081" font-size="21">Requires differentiable guidance path</text>
+  <text x="423" y="1167" text-anchor="middle" font-size="18" class="muted">Accurate, but the expensive backward pass is the bottleneck</text>
+
+  <!-- Panel 2: one-sided encoder difference -->
+  <rect class="panel" x="833" y="235" width="735" height="970" fill="#fff9e9" stroke="#ead79f"/>
+  <circle cx="889" cy="293" r="28" fill="#bd8b1c"/><text x="889" y="302" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">2</text>
+  <text x="932" y="291" font-size="33" font-weight="700">One-sided difference</text>
+  <text x="932" y="326" font-size="20" class="muted">Forward-only baseline</text>
+
+  <rect class="node" x="861" y="446" width="162" height="76"/><text class="boxtext" x="942" y="492">x + αΔx</text>
+  <rect class="node" x="861" y="620" width="162" height="76"/><text class="boxtext" x="942" y="666">x</text>
+  <path class="arrow" d="M1025 484 H1070"/><path class="arrow" d="M1025 658 H1070"/>
+  <rect x="1075" y="438" width="151" height="92" rx="16" fill="#ffefbf" stroke="#bd8b1c" stroke-width="2"/>
+  <text class="boxtext" x="1150" y="477">Encoder E</text><text class="small muted" x="1150" y="508" text-anchor="middle">forward pass</text>
+  <rect x="1075" y="612" width="151" height="92" rx="16" fill="#ffefbf" stroke="#bd8b1c" stroke-width="2"/>
+  <text class="boxtext" x="1150" y="651">Encoder E</text><text class="small muted" x="1150" y="682" text-anchor="middle">forward pass</text>
+  <path class="arrow" d="M1228 484 H1270"/><path class="arrow" d="M1228 658 H1270"/>
+  <rect class="node" x="1275" y="446" width="92" height="76"/><text class="boxtext" x="1321" y="492">z+</text>
+  <rect class="node" x="1275" y="620" width="92" height="76"/><text class="boxtext" x="1321" y="666">z0</text>
+  <path class="arrow" d="M1369 484 H1400 V548 H1414"/><path class="arrow" d="M1369 658 H1400 V596 H1414"/>
+  <rect x="1419" y="520" width="123" height="108" rx="16" fill="#fff" stroke="#bd8b1c" stroke-width="2"/>
+  <text x="1480" y="560" class="small" text-anchor="middle" font-weight="700">subtract</text><text x="1480" y="594" class="small" text-anchor="middle">ρ(z+ − z0)</text>
+  <rect x="862" y="766" width="678" height="2" fill="#eee2bc"/>
+  <text x="1200" y="825" text-anchor="middle" font-size="24" font-weight="700">Δz = ρ [ E(x + αΔx) − E(x) ]</text>
+  <text x="1200" y="875" text-anchor="middle" font-size="21" class="muted">Zero at Δx = 0, but one-sided curvature remains</text>
+  <rect x="871" y="951" width="658" height="176" rx="18" fill="#fff" stroke="#ead79f" stroke-width="2"/>
+  <text x="903" y="1002" font-size="22" font-weight="700" fill="#9c7317">Remaining bias</text>
+  <text x="903" y="1045" font-size="21">O(α² ‖Δx‖²) curvature term</text>
+  <text x="903" y="1081" font-size="21">Can grow for large corrections</text>
+  <text x="1200" y="1167" text-anchor="middle" font-size="18" class="muted">Cheap forward passes, but the update is not antisymmetric</text>
+
+  <!-- Panel 3: ASLU -->
+  <rect class="panel" x="1610" y="235" width="735" height="970" fill="#eaf7f3" stroke="#9bcfc1" stroke-width="3"/>
+  <circle cx="1666" cy="293" r="28" fill="#13836f"/><text x="1666" y="302" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">3</text>
+  <text x="1709" y="291" font-size="33" font-weight="700" fill="#116b5d">ASLU</text>
+  <text x="1709" y="326" font-size="20" class="muted">Antisymmetric Latent Update • ours</text>
+
+  <rect class="node" x="1638" y="446" width="162" height="76"/><text class="boxtext" x="1719" y="492">x + αΔx</text>
+  <rect class="node" x="1638" y="620" width="162" height="76"/><text class="boxtext" x="1719" y="666">x − αΔx</text>
+  <path class="greenarrow" d="M1802 484 H1845"/><path class="greenarrow" d="M1802 658 H1845"/>
+  <rect x="1850" y="438" width="151" height="92" rx="16" fill="#d3eee6" stroke="#13836f" stroke-width="2"/>
+  <text class="boxtext" x="1925" y="477">Encoder E</text><text class="small muted" x="1925" y="508" text-anchor="middle">forward pass</text>
+  <rect x="1850" y="612" width="151" height="92" rx="16" fill="#d3eee6" stroke="#13836f" stroke-width="2"/>
+  <text class="boxtext" x="1925" y="651">Encoder E</text><text class="small muted" x="1925" y="682" text-anchor="middle">forward pass</text>
+  <path class="greenarrow" d="M2003 484 H2040"/><path class="greenarrow" d="M2003 658 H2040"/>
+  <rect class="node" x="2045" y="446" width="86" height="76"/><text class="boxtext" x="2088" y="492">z+</text>
+  <rect class="node" x="2045" y="620" width="86" height="76"/><text class="boxtext" x="2088" y="666">z-</text>
+  <path class="greenarrow" d="M2133 484 H2162 V548 H2170"/><path class="greenarrow" d="M2133 658 H2162 V596 H2170"/>
+  <rect x="2175" y="520" width="140" height="108" rx="16" fill="#d3eee6" stroke="#13836f" stroke-width="2"/>
+  <text x="2245" y="560" class="small" text-anchor="middle" font-weight="700">subtract</text><text x="2245" y="594" class="small" text-anchor="middle">ρ/2 (z+ − z-)</text>
+  <rect x="1639" y="766" width="678" height="2" fill="#c7e3da"/>
+  <text x="1978" y="825" text-anchor="middle" font-size="19" font-weight="700" fill="#116b5d">Δz = ρ/2 [ E(x + αΔx) − E(x − αΔx) ]</text>
+  <text x="1978" y="875" text-anchor="middle" font-size="21" class="muted">Two ordinary encoder passes • no decoder backprop</text>
+  <rect x="1648" y="951" width="658" height="176" rx="18" fill="#fff" stroke="#9bcfc1" stroke-width="2"/>
+  <text x="1680" y="1002" font-size="22" font-weight="700" fill="#116b5d">What symmetry gives</text>
+  <text x="1680" y="1045" font-size="21">Δz(0) = 0 and Δz(−Δx) = −Δz(Δx)</text>
+  <text x="1680" y="1081" font-size="21">Second-order curvature term cancels</text>
+  <text x="1978" y="1167" text-anchor="middle" font-size="18" class="muted">Works with corrections from different data-consistency mechanisms</text>
+
+  <rect x="56" y="1242" width="2289" height="260" rx="26" fill="#17384d"/>
+  <text class="whiteText" x="1200" y="1299" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="2" fill="#9bd9c6">THE KEY IDEA</text>
+  <text class="whiteText" x="1200" y="1360" text-anchor="middle" font-size="33" font-weight="700">Keep the first-order correction. Cancel the even-order curvature bias.</text>
+  <text class="lightText" x="1200" y="1417" text-anchor="middle" font-size="23">ASLU uses two standard encoder forwards to approximate ρα J_E(x)Δx + O(α³ ‖Δx‖³)</text>
+  <text class="lightText" x="1200" y="1464" text-anchor="middle" font-size="18">Decoder-gradient-free • exactly zero at zero correction • odd-symmetric for every correction</text>
+</svg>
